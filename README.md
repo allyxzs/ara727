@@ -35,7 +35,7 @@ Diferença B−A: +0.61 p.p. (+12.0% relativo), IC95 [+0.04, +1.18] p.p.
 Teste z de duas proporções: z=2.087, qui-quadrado=4.356, p=0.0369 (bilateral)
 SRM (divisão de tráfego): qui-quadrado=0.0167, p=0.8972
 Veredito: B vence A com significância de 5% (bilateral). Confira o IC da diferença antes de lançar.
-Planejamento: para detectar +10% relativo sobre 5,10% (alfa 5%, poder 80%) são 30584 visitas por braço.
+Planejamento: para detectar +10% relativo sobre 5,10% (alfa 5%, poder 80%) são 30588 visitas por braço.
 ```
 
 ![print da balança](assets/print.png)

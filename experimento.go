@@ -48,40 +48,49 @@ func invNorm(p float64) float64 {
 	c := []float64{-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00}
 	d := []float64{7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00}
 	plow, phigh := 0.02425, 1-0.02425
-	if p < plow {
+	var x float64
+	switch {
+	case p < plow:
 		q := math.Sqrt(-2 * math.Log(p))
-		return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q + c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q + 1)
-	}
-	if p > phigh {
+		x = (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q + c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q + 1)
+	case p > phigh:
 		q := math.Sqrt(-2 * math.Log(1-p))
-		return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q + c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q + 1)
+		x = -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q + c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q + 1)
+	default:
+		q := p - 0.5
+		r := q * q
+		x = (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r + a[5]) * q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r + 1)
 	}
-	q := p - 0.5
-	r := q * q
-	return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r + a[5]) * q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r + 1)
+	// Refinamento de Newton com a CDF exata (via Erf): Acklam sozinho erra ~1,8e-4.
+	for i := 0; i < 2; i++ {
+		cdf := 0.5 * (1 + math.Erf(x/math.Sqrt2))
+		pdf := math.Exp(-x*x/2) / math.Sqrt(2*math.Pi)
+		x -= (cdf - p) / pdf
+	}
+	return x
 }
 
 // Analise é o resultado completo e honesto de um teste A/B de proporções.
 type Analise struct {
-	A             Grupo   `json:"a"`
-	B             Grupo   `json:"b"`
-	TaxaA         float64 `json:"taxa_a"`
-	TaxaB         float64 `json:"taxa_b"`
-	WilsonAInf    float64 `json:"wilson_a_inf"`
-	WilsonASup    float64 `json:"wilson_a_sup"`
-	WilsonBInf    float64 `json:"wilson_b_inf"`
-	WilsonBSup    float64 `json:"wilson_b_sup"`
-	Diferenca     float64 `json:"diferenca"`     // B - A, em proporção
-	DiferencaRel  float64 `json:"diferenca_rel"` // (B-A)/A
-	ICDiffInf     float64 `json:"ic_diferenca_inf"`
-	ICDiffSup     float64 `json:"ic_diferenca_sup"`
-	Z             float64 `json:"z"`
-	PValor        float64 `json:"p_valor"`
-	QuiQuadrado   float64 `json:"qui_quadrado"`
-	SRMQui        float64 `json:"srm_qui_quadrado"`
-	SRMP          float64 `json:"srm_p_valor"`
-	Significativo bool    `json:"significativo"`
-	Veredito      string  `json:"veredito"`
+	A             Grupo    `json:"a"`
+	B             Grupo    `json:"b"`
+	TaxaA         float64  `json:"taxa_a"`
+	TaxaB         float64  `json:"taxa_b"`
+	WilsonAInf    float64  `json:"wilson_a_inf"`
+	WilsonASup    float64  `json:"wilson_a_sup"`
+	WilsonBInf    float64  `json:"wilson_b_inf"`
+	WilsonBSup    float64  `json:"wilson_b_sup"`
+	Diferenca     float64  `json:"diferenca"`     // B - A, em proporção
+	DiferencaRel  float64  `json:"diferenca_rel"` // (B-A)/A
+	ICDiffInf     float64  `json:"ic_diferenca_inf"`
+	ICDiffSup     float64  `json:"ic_diferenca_sup"`
+	Z             float64  `json:"z"`
+	PValor        float64  `json:"p_valor"`
+	QuiQuadrado   float64  `json:"qui_quadrado"`
+	SRMQui        float64  `json:"srm_qui_quadrado"`
+	SRMP          float64  `json:"srm_p_valor"`
+	Significativo bool     `json:"significativo"`
+	Veredito      string   `json:"veredito"`
 	Avisos        []string `json:"avisos"`
 }
 
