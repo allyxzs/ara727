@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460">
+<rect width="820" height="460" fill="#f4ead2"/>
+<text x="40" y="48" font-family="Georgia,serif" font-size="26" fill="#3a2c14">ARA 727 Experimentos — taxas com IC95 de Wilson</text>
+<rect x="150.0" y="200.6" width="150" height="179.4" fill="#8a6d3b"/>
+<line x1="225.0" y1="213.9" x2="225.0" y2="186.2" stroke="#3a2c14" stroke-width="3"/>
+<line x1="195.0" y1="186.2" x2="255.0" y2="186.2" stroke="#3a2c14" stroke-width="3"/>
+<line x1="195.0" y1="213.9" x2="255.0" y2="213.9" stroke="#3a2c14" stroke-width="3"/>
+<text x="225.0" y="172.2" font-family="Georgia,serif" font-size="22" fill="#3a2c14" text-anchor="middle">5.10%</text>
+<text x="225.0" y="412" font-family="Georgia,serif" font-size="20" fill="#3a2c14" text-anchor="middle">A controle</text>
+<rect x="420.0" y="179.1" width="150" height="200.9" fill="#2e6b4f"/>
+<line x1="495.0" y1="193.2" x2="495.0" y2="164.0" stroke="#3a2c14" stroke-width="3"/>
+<line x1="465.0" y1="164.0" x2="525.0" y2="164.0" stroke="#3a2c14" stroke-width="3"/>
+<line x1="465.0" y1="193.2" x2="525.0" y2="193.2" stroke="#3a2c14" stroke-width="3"/>
+<text x="495.0" y="150.0" font-family="Georgia,serif" font-size="22" fill="#3a2c14" text-anchor="middle">5.71%</text>
+<text x="495.0" y="412" font-family="Georgia,serif" font-size="20" fill="#3a2c14" text-anchor="middle">B tratamento</text>
+<line x1="90" y1="380" x2="700" y2="380" stroke="#3a2c14" stroke-width="2"/>
+<text x="40" y="442" font-family="Georgia,serif" font-size="17" fill="#5a4a28">Diferença +0.61 p.p. (+12.0% relativo) · IC95 [+0.04, +1.18] p.p. · z=2.087 · p=0.0369</text>
+</svg>
